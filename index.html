@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>💖 情人节表白 · 予你心动 💖</title>
+    <!-- Font Awesome 5 (免费爱心图标) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts：浪漫手写体 & 干净现代字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 30% 30%, #ffb6c1, #ff9eb5, #ff8da1);
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            overflow-x: hidden;
+        }
+
+        /* 漂浮爱心容器 (fixed 覆盖整个视口，不阻挡点击) */
+        #floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* 单个漂浮爱心样式 */
+        .float-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            user-select: none;
+            opacity: 0.6;
+            color: #fff0f5;
+            text-shadow: 0 0 8px #ff4d6d, 0 0 12px #ffb3c6;
+            animation: floatAround 8s infinite ease-in-out;
+            filter: drop-shadow(0 4px 6px rgba(255, 80, 120, 0.3));
+            will-change: transform;
+        }
+
+        /* 漂浮动画 (上下左右 + 微旋转) */
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(12px, -18px) rotate(8deg);
+            }
+            50% {
+                transform: translate(-8px, -30px) rotate(-5deg);
+            }
+            75% {
+                transform: translate(-15px, -10px) rotate(3deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* 主卡片 —— 毛玻璃质感 */
+        .valentine-card {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 245, 250, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 48px 48px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 30px 50px rgba(220, 20, 60, 0.25),
+                        0 0 0 2px rgba(255, 255, 255, 0.5) inset,
+                        0 0 30px rgba(255, 182, 193, 0.6);
+            border: 1px solid rgba(255, 240, 245, 0.6);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        /* 标题 (手写体) */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #fff4f8;
+            text-shadow: 0 4px 15px #ff4d6d, 0 2px 0 #d43f5e;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .sub-title {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #ffffffee;
+            background: rgba(255, 120, 140, 0.3);
+            display: inline-block;
+            padding: 0.4rem 1.5rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            border: 1px solid #fff0f5;
+        }
+
+        /* 巨型爱心图标 (带心跳) */
+        .heart-icon {
+            font-size: 6rem;
+            color: #ff2a5e;
+            filter: drop-shadow(0 10px 15px #ffacc0);
+            animation: heartbeat 1.3s infinite ease-in-out;
+            margin: 0.5rem 0 0.2rem;
+            line-height: 1;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1.1); }
+            45% { transform: scale(1.25); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* 亲爱的…… 文字 */
+        .greeting {
+            font-size: 1.9rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            color: #590d22;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 1rem 0 0.2rem;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 8px #ffb3c6;
+        }
+
+        .greeting .name {
+            color: #d62828;
+            font-weight: 700;
+            text-decoration: underline wavy #ff4d6d 2px;
+        }
+
+        .message {
+            font-size: 1.25rem;
+            color: #3a0a1f;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1.2rem 1.2rem;
+            border-radius: 36px;
+            margin: 1.5rem 0 2rem;
+            line-height: 1.6;
+            box-shadow: 0 8px 18px rgba(210, 40, 80, 0.2);
+            border: 1px solid white;
+            backdrop-filter: blur(3px);
+        }
+
+        /* 按钮样式 */
+        .accept-btn {
+            background: linear-gradient(145deg, #ff4d6d, #d62828);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Dancing Script', cursive;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 20px 30px #b3415e, 0 4px 0 #9e1e40, 0 0 20px #ffb6c1;
+            transition: all 0.15s ease;
+            letter-spacing: 2px;
+            border: 2px solid #fff6f9;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .accept-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(145deg, #ff6b81, #e03a4e);
+            box-shadow: 0 25px 35px #b3415e, 0 6px 0 #9e1e40;
+        }
+
+        .accept-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 12px 20px #b3415e, 0 2px 0 #9e1e40;
+        }
+
+        /* 隐藏类 (用于按钮和回复) */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 回复情书样式 (淡入) */
+        .love-reply {
+            margin-top: 2rem;
+            background: rgba(255, 240, 245, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 1.8rem 1rem;
+            border-radius: 50px 50px 30px 30px;
+            font-size: 1.7rem;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            color: #a4133c;
+            border: 3px solid white;
+            box-shadow: 0 10px 25px #ff8da1;
+            animation: fadeIn 1s;
+            line-height: 1.5;
+        }
+
+        .love-reply i {
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin: 0 5px;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 底部微标注 */
+        .tiny-note {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: #ffecf0;
+            text-shadow: 0 2px 4px #b81b3c;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 450px) {
+            .valentine-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .title {
+                font-size: 2.5rem;
+            }
+            .heart-icon {
+                font-size: 5rem;
+            }
+            .greeting {
+                font-size: 1.6rem;
+            }
+            .message {
+                font-size: 1rem;
+            }
+            .accept-btn {
+                font-size: 1.8rem;
+                max-width: 240px;
+            }
+            .love-reply {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* 让漂浮爱心里的符号稍微活泼 */
+        .float-heart:nth-child(odd) {
+            animation-direction: alternate;
+        }
+        .float-heart:nth-child(3n) {
+            font-size: 2rem;
+        }
+        .float-heart:nth-child(5n+2) {
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- 漂浮爱心容器 (JS动态填充) -->
+    <div id="floating-hearts"></div>
+
+    <!-- 主表白卡片 -->
+    <div class="valentine-card">
+        <h1 class="title">💕 情人节快乐 💕</h1>
+        <div class="sub-title">· 世界唯一的你 ·</div>
+
+        <!-- 跳动大爱心 (Font Awesome) -->
+        <div class="heart-icon">
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- 称呼 + 情话 -->
+        <p class="greeting">
+            致 <span class="name">我的小仙女</span>
+        </p>
+        <div class="message">
+            🌹 遇见你，我的心跳就有了意义。<br>
+            你愿意牵起我的手，一起走过每个四季吗？
+        </div>
+
+        <!-- 表白按钮 (初始可见) -->
+        <button id="acceptBtn" class="accept-btn">💖 我愿意 💖</button>
+
+        <!-- 隐藏的甜蜜回复 (点击按钮后出现) -->
+        <div id="loveReply" class="love-reply hidden">
+            <i class="fas fa-heart"></i> 我就知道！ <i class="fas fa-heart"></i><br>
+            ╰(*´︶`*)╯ 你是我的独家浪漫<br>
+            <span style="font-size: 1.3rem; display: block; margin-top: 0.8rem;">永远爱你 ❤️</span>
+        </div>
+
+        <div class="tiny-note">
+            ✨ 轻轻一点 · 心意已定 ✨
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // --- 生成漂浮爱心的函数 ---
+            const heartsContainer = document.getElementById('floating-hearts');
+            const HEART_SYMBOLS = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '❤️‍🔥', '🌸', '🌹']; // 混入小花更浪漫
+            const TOTAL_FLOATING = 22; // 数量
+
+            function randomRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            function createFloatingHearts(count) {
+                for (let i = 0; i < count; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'float-heart';
+                    // 随机选择一个符号 (大部分爱心，偶尔小花)
+                    const symbol = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+                    heart.innerText = symbol;
+
+                    // 随机位置 (横向 0~100%, 纵向 0~100%)
+                    heart.style.left = randomRange(0, 100) + '%';
+                    heart.style.top = randomRange(0, 100) + '%';
+
+                    // 随机大小 (0.8rem ~ 3rem)
+                    const size = randomRange(0.9, 2.8);
+                    heart.style.fontSize = size + 'rem';
+
+                    // 随机透明度 (0.3 ~ 0.9)
+                    heart.style.opacity = randomRange(0.3, 0.85);
+
+                    // 随机动画时长 (6s ~ 18s) 和 延迟
+                    const duration = randomRange(8, 20);
+                    const delay = randomRange(0, 6);
+                    heart.style.animation = `floatAround ${duration}s infinite ease-in-out ${delay}s`;
+
+                    // 随机微调颜色 (粉色/红色系) 用滤镜或者直接颜色
+                    if (Math.random() > 0.6) {
+                        heart.style.color = '#ffe6f0'; // 浅色
+                    } else {
+                        heart.style.color = '#ffb6c1';
+                    }
+
+                    heartsContainer.appendChild(heart);
+                }
+            }
+
+            // --- 额外惊喜爱心 (点击后生成几颗亮色大爱心) ---
+            function generateExtraHearts(extraCount = 5) {
+                for (let i = 0; i < extraCount; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'float-heart';
+                    heart.innerText = '❤️'; // 使用纯爱心
+
+                    heart.style.left = randomRange(20, 80) + '%';
+                    heart.style.top = randomRange(20, 80) + '%';
+                    heart.style.fontSize = randomRange(2.2, 3.5) + 'rem';
+                    heart.style.opacity = randomRange(0.7, 1);
+                    heart.style.color = '#ffe6f0';
+                    heart.style.textShadow = '0 0 20px #ff1a4c, 0 0 40px #ff99aa';
+                    heart.style.animation = `floatAround ${randomRange(5, 9)}s infinite ease-in-out`;
+                    heart.style.zIndex = '15'; // 比普通漂浮稍高一点，但还是不挡卡片
+
+                    heartsContainer.appendChild(heart);
+
+                    // 也可以额外加一朵玫瑰符号
+                    if (i === 2) {
+                        const rose = document.createElement('span');
+                        rose.className = 'float-heart';
+                        rose.innerText = '🌹';
+                        rose.style.left = randomRange(10, 90) + '%';
+                        rose.style.top = randomRange(10, 90) + '%';
+                        rose.style.fontSize = '2.5rem';
+                        rose.style.opacity = '0.8';
+                        rose.style.color = '#ffb3c6';
+                        rose.style.animation = `floatAround 10s infinite ease-in-out`;
+                        heartsContainer.appendChild(rose);
+                    }
+                }
+            }
+
+            // 页面加载后立即生成漂浮爱心
+            window.addEventListener('DOMContentLoaded', () => {
+                createFloatingHearts(TOTAL_FLOATING);
+            });
+
+            // --- 按钮点击交互 ---
+            const acceptBtn = document.getElementById('acceptBtn');
+            const loveReply = document.getElementById('loveReply');
+            let hasAccepted = false; // 防止二次点击
+
+            acceptBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (hasAccepted) return;          // 已点击过则忽略
+                hasAccepted = true;
+
+                // 1. 隐藏按钮
+                acceptBtn.classList.add('hidden');
+
+                // 2. 显示情书回复
+                loveReply.classList.remove('hidden');
+
+                // 3. 生成额外漂浮的惊喜爱心（增添气氛）
+                generateExtraHearts(6);
+
+                // 4. 可选：让大爱心跳得更雀跃一点 (临时增加动画幅度)
+                const bigHeart = document.querySelector('.heart-icon');
+                if (bigHeart) {
+                    bigHeart.style.animation = 'heartbeat 0.7s infinite ease-in-out';
+                    // 再温柔地变个色
+                    bigHeart.style.color = '#ff2a5e';
+                }
+
+                // 5. (小彩蛋) 控制台输出甜蜜告白
+                console.log('%c❤️ 她/他答应啦！祝永远幸福！❤️', 'color: #ff4d6d; font-size: 16px; font-weight: bold;');
+            });
+
+            // 可选：触摸设备优化 (去掉按钮高亮)
+            acceptBtn.addEventListener('touchstart', function() {
+                // 仅仅为了移动端更灵敏，不做额外操作
+            }, { passive: true });
+
+            // 再生成一些爱心初始化的补充：确保背景不空荡 (其实已经调用了)
+            // 但万一DOMContentLoaded没触发？用后备
+            if (document.readyState === 'loading') {
+                // 还在加载，监听即可
+            } else {
+                // 如果DOM已经加载完成，直接生成 (备用)
+                setTimeout(() => {
+                    if (heartsContainer.children.length < 5) {
+                        createFloatingHearts(12);
+                    }
+                }, 50);
+            }
+
+            // 防止卡片上点击事件误触漂浮层 (漂浮层 pointer-events: none 已经处理)
+        })();
+    </script>
+</body>
+</html>
